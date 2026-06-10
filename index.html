@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giò Lợn Bà Xuân – Đặc Sản Truyền Thống</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red:     #c0392b;
+    --red2:    #e74c3c;
+    --red-dark:#922b21;
+    --cream:   #fdf6ec;
+    --warm:    #fef9f3;
+    --gold:    #d4a017;
+    --gold2:   #f0c040;
+    --brown:   #6b3a2a;
+    --text:    #2c1a0e;
+    --muted:   #8c6a5a;
+    --white:   #ffffff;
+    --radius:  14px;
+    --tr:      0.3s ease;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--warm); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6%;
+    background: rgba(192,57,43,0.97);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { font-size: 2rem; }
+  .logo-text { line-height: 1.1; }
+  .logo-text span:first-child { display: block; font-size: 1.2rem; font-weight: 800; color: var(--gold2); letter-spacing: 1px; }
+  .logo-text span:last-child  { display: block; font-size: 0.7rem; color: rgba(255,255,255,0.8); letter-spacing: 2px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.88rem; font-weight: 500; transition: color var(--tr); }
+  .nav-links a:hover { color: var(--gold2); }
+  .btn-order {
+    padding: 10px 24px; background: var(--gold2);
+    color: var(--brown); font-weight: 800; font-size: 0.85rem;
+    border-radius: 30px; border: none; cursor: pointer;
+    transition: all var(--tr); box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  }
+  .btn-order:hover { background: #fff; transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(192,57,43,0.92) 0%, rgba(100,20,10,0.85) 100%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    display: flex; align-items: center;
+    padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🥩'; position: absolute;
+    font-size: 22rem; opacity: 0.04;
+    right: -60px; top: 50%; transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 620px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    color: var(--gold2); padding: 7px 16px; border-radius: 20px;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px; backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 900; line-height: 1.1; color: #fff;
+    margin-bottom: 20px; text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero h1 span { color: var(--gold2); }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 38px; max-width: 500px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 50px; }
+  .btn-hero-main {
+    padding: 15px 38px; background: var(--gold2);
+    color: var(--brown); font-weight: 800; font-size: 1rem;
+    border-radius: 40px; border: none; cursor: pointer;
+    transition: all var(--tr);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  }
+  .btn-hero-main:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .btn-hero-ghost {
+    padding: 15px 38px;
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 40px; font-weight: 600; font-size: 1rem;
+    cursor: pointer; transition: all var(--tr);
+  }
+  .btn-hero-ghost:hover { border-color: var(--gold2); color: var(--gold2); }
+  .hero-stats { display: flex; gap: 40px; }
+  .hero-stat h3 { font-size: 2rem; font-weight: 900; color: var(--gold2); }
+  .hero-stat p  { font-size: 0.75rem; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+
+  /* decorative dish */
+  .hero-dish {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-size: 14rem; line-height: 1;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.4));
+    animation: float 3.5s ease-in-out infinite;
+    z-index: 1;
+  }
+  @keyframes float { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(calc(-50% - 18px))} }
+
+  /* ── MARQUEE ── */
+  .marquee { background: var(--gold2); padding: 13px 0; overflow: hidden; }
+  .marquee-inner { display: flex; gap: 0; animation: slide 18s linear infinite; white-space: nowrap; }
+  .marquee-item { padding: 0 40px; font-size: 0.82rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); }
+  .marquee-item::before { content: '❖ '; }
+  @keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 6%; }
+  .sec-tag { display: block; text-align: center; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 10px; }
+  .sec-title { text-align: center; font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 900; color: var(--text); margin-bottom: 12px; }
+  .sec-sub { text-align: center; color: var(--muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto 56px; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+  .divider::before, .divider::after { content:''; flex:1; max-width:60px; height:1px; background:var(--red); opacity:.4; }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--cream); }
+  .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .prod-card {
+    background: #fff; border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all var(--tr); cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .prod-card:hover { transform: translateY(-8px); box-shadow: 0 16px 50px rgba(192,57,43,0.15); }
+  .prod-img {
+    aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; position: relative;
+    background: linear-gradient(135deg, #fdf0e8, #fce4d6);
+  }
+  .prod-badge {
+    position: absolute; top: 14px; left: 14px;
+    padding: 5px 12px; border-radius: 20px; font-size: 0.7rem;
+    font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .badge-best { background: var(--red); color: #fff; }
+  .badge-new  { background: var(--gold); color: #fff; }
+  .badge-sale { background: #27ae60; color: #fff; }
+  .prod-body  { padding: 22px; }
+  .prod-name  { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+  .prod-desc  { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+  .prod-footer{ display: flex; align-items: center; justify-content: space-between; }
+  .prod-price { font-size: 1.15rem; font-weight: 900; color: var(--red); }
+  .prod-unit  { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+  .btn-buy {
+    padding: 9px 20px; background: var(--red);
+    color: #fff; border: none; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    transition: all var(--tr);
+  }
+  .btn-buy:hover { background: var(--red-dark); transform: scale(1.05); }
+
+  /* ── ABOUT BÀ XUÂN ── */
+  .about {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+    color: #fff; padding: 90px 6%;
+  }
+  .about-inner { display: flex; align-items: center; gap: 70px; flex-wrap: wrap; }
+  .about-img-wrap { flex-shrink: 0; }
+  .about-avatar {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 5px solid var(--gold2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem; line-height: 1;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .about-text { flex: 1; min-width: 280px; }
+  .about-text .sec-tag { text-align: left; color: var(--gold2); margin-bottom: 8px; }
+  .about-title { font-size: clamp(2rem,3.5vw,3rem); font-weight: 900; margin-bottom: 20px; }
+  .about-title span { color: var(--gold2); }
+  .about-text p { font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.9; margin-bottom: 14px; }
+  .about-highlights { display: flex; gap: 28px; margin-top: 30px; flex-wrap: wrap; }
+  .highlight { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 18px 24px; text-align: center; flex: 1; min-width: 100px; }
+  .highlight span { display: block; font-size: 1.8rem; font-weight: 900; color: var(--gold2); }
+  .highlight p { font-size: 0.75rem; color: rgba(255,255,255,0.75); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── FEATURES ── */
+  .features { background: var(--warm); }
+  .features-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+  .feat-card {
+    background: #fff; border-radius: var(--radius); padding: 36px 24px;
+    text-align: center; border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 3px 16px rgba(0,0,0,0.06);
+    transition: all var(--tr);
+  }
+  .feat-card:hover { transform: translateY(-5px); border-color: rgba(192,57,43,0.2); box-shadow: 0 10px 36px rgba(192,57,43,0.1); }
+  .feat-icon { font-size: 2.6rem; margin-bottom: 16px; }
+  .feat-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .feat-card p  { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW TO ORDER ── */
+  .how { background: var(--cream); }
+  .steps { display: flex; gap: 0; position: relative; flex-wrap: wrap; }
+  .steps::before {
+    content: ''; position: absolute; top: 40px; left: calc(10% + 40px); right: calc(10% + 40px);
+    height: 2px; background: repeating-linear-gradient(90deg,var(--red) 0,var(--red) 8px,transparent 8px,transparent 16px);
+  }
+  .step { flex: 1; min-width: 200px; text-align: center; padding: 0 20px; z-index: 1; }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    font-size: 1.6rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 6px 20px rgba(192,57,43,0.35);
+  }
+  .step h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .step p   { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── TESTIMONIALS ── */
+  .reviews { background: var(--warm); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .review-card {
+    background: #fff; border-radius: var(--radius); padding: 30px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04);
+    transition: all var(--tr);
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(192,57,43,0.1); }
+  .stars { color: #f1c40f; font-size: 1rem; margin-bottom: 12px; }
+  .review-text { font-size: 0.88rem; color: var(--muted); line-height: 1.8; font-style: italic; margin-bottom: 20px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .r-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0; }
+  .r-name { font-weight: 800; font-size: 0.9rem; }
+  .r-loc  { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── ORDER FORM ── */
+  .order-section {
+    background: linear-gradient(135deg, #fdf0e8, #fce4d6);
+    border-top: 3px solid var(--red);
+  }
+  .order-inner { display: flex; gap: 60px; flex-wrap: wrap; align-items: flex-start; }
+  .order-info { flex: 1; min-width: 280px; }
+  .order-info .sec-tag { text-align: left; }
+  .order-info h2 { font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 900; margin-bottom: 16px; }
+  .contact-list { margin: 24px 0; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .contact-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-item h4 { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-item p  { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .order-form { flex: 1; min-width: 280px; background: #fff; border-radius: var(--radius); padding: 36px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+  .order-form h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 24px; color: var(--text); text-align: center; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid #e0d5cc; border-radius: 10px;
+    font-size: 0.9rem; color: var(--text); background: var(--warm);
+    outline: none; transition: border-color var(--tr);
+    font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .btn-submit {
+    width: 100%; padding: 15px; background: var(--red);
+    color: #fff; font-weight: 800; font-size: 1rem;
+    border: none; border-radius: 30px; cursor: pointer;
+    transition: all var(--tr); margin-top: 8px;
+    box-shadow: 0 6px 20px rgba(192,57,43,0.35);
+  }
+  .btn-submit:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(192,57,43,0.4); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--brown); color: rgba(255,255,255,0.85); padding: 60px 6% 24px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+  .footer-brand .logo-text span:first-child { font-size: 1.4rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-top: 14px; max-width: 280px; }
+  .footer-col h4 { font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); margin-bottom: 18px; }
+  .footer-col li { margin-bottom: 9px; }
+  .footer-col a { font-size: 0.85rem; color: rgba(255,255,255,0.65); transition: color var(--tr); }
+  .footer-col a:hover { color: var(--gold2); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .made-with { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .made-with span { color: var(--red2); }
+
+  /* ── BACK TO TOP ── */
+  #topBtn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 998;
+    width: 48px; height: 48px; background: var(--red); color: #fff;
+    border: none; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(192,57,43,0.5); transition: all var(--tr);
+  }
+  #topBtn.show { display: flex; }
+  #topBtn:hover { background: var(--red-dark); transform: translateY(-4px); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 90px; right: 28px; z-index: 1000;
+    background: var(--brown); color: #fff; padding: 14px 22px;
+    border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.35s ease; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1100px){ .hero-dish{display:none;} .products-grid{grid-template-columns:repeat(2,1fr);} .features-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:768px){ .nav-links{display:none;} .products-grid{grid-template-columns:1fr 1fr;} .reviews-grid{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr;} .steps::before{display:none;} .about-inner{justify-content:center; text-align:center;} .about-text .sec-tag{text-align:center;} }
+  @media(max-width:480px){ .products-grid{grid-template-columns:1fr;} .features-grid{grid-template-columns:1fr;} .hero-stats{gap:24px;} section{padding:70px 5%;} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <span class="logo-icon">🥩</span>
+    <div class="logo-text">
+      <span>Giò Lợn Bà Xuân</span>
+      <span>Đặc sản truyền thống · Từ 1985</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Trang chủ</a></li>
+    <li><a href="#products">Sản phẩm</a></li>
+    <li><a href="#about">Về bà Xuân</a></li>
+    <li><a href="#order">Đặt hàng</a></li>
+  </ul>
+  <button class="btn-order" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 Đặt Ngay</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🏅 Bí quyết gia truyền hơn 40 năm</span>
+    <h1>Giò Lợn <span>Bà Xuân</span><br>Thơm Ngon — Đậm Vị<br>Chuẩn Truyền Thống</h1>
+    <p>Được chế biến từ thịt lợn tươi chọn lọc, gói lá chuối thơm, luộc theo bí quyết gia truyền. Mỗi cái giò là cả tâm huyết của bà Xuân gửi đến bàn ăn của bạn.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-main" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🍽️ Xem Sản Phẩm</button>
+      <button class="btn-hero-ghost" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">📞 Đặt Hàng Ngay</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><h3>40+</h3><p>Năm kinh nghiệm</p></div>
+      <div class="hero-stat"><h3>5K+</h3><p>Khách hàng thân thiết</p></div>
+      <div class="hero-stat"><h3>100%</h3><p>Thịt tươi mỗi ngày</p></div>
+    </div>
+  </div>
+  <div class="hero-dish">🥩</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span class="marquee-item">Giò Thủ Thơm Ngon</span>
+    <span class="marquee-item">Giò Lụa Cao Cấp</span>
+    <span class="marquee-item">Chả Quế Đặc Biệt</span>
+    <span class="marquee-item">Giao Hàng Tận Nơi</span>
+    <span class="marquee-item">Không Chất Bảo Quản</span>
+    <span class="marquee-item">Đặt Trước 24h</span>
+    <span class="marquee-item">Giò Thủ Thơm Ngon</span>
+    <span class="marquee-item">Giò Lụa Cao Cấp</span>
+    <span class="marquee-item">Chả Quế Đặc Biệt</span>
+    <span class="marquee-item">Giao Hàng Tận Nơi</span>
+    <span class="marquee-item">Không Chất Bảo Quản</span>
+    <span class="marquee-item">Đặt Trước 24h</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+  <span class="sec-tag">✦ Thực đơn</span>
+  <div class="divider"><span>🥩</span></div>
+  <h2 class="sec-title">Các Loại Giò Của Bà Xuân</h2>
+  <p class="sec-sub">Tất cả đều làm thủ công mỗi ngày, không chất bảo quản, gói lá chuối tươi theo đúng kiểu truyền thống.</p>
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">🥩<span class="prod-badge badge-best">Bán Chạy #1</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Giò Lụa Truyền Thống</div>
+        <div class="prod-desc">Thịt nạc vai xay mịn, giã tay, gói lá chuối rừng. Thịt trắng mịn, dai vừa, thơm lá chuối. Dùng ngay, ăn kèm cơm hoặc bánh mì.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">85.000 ₫<span class="prod-unit"> / 500g</span></div>
+          </div>
+          <button class="btn-buy" onclick="showToast('🛒 Đã thêm Giò Lụa vào giỏ!')">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🍖<span class="prod-badge badge-best">Đặc Biệt</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Giò Thủ (Giò Xào)</div>
+        <div class="prod-desc">Tai lợn, lưỡi lợn, thịt đầu lợn xào nêm gia vị, ép khuôn. Vị đậm, ăn giòn sần sật. Thích hợp làm mồi nhậu hoặc ăn kèm dưa muối.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">90.000 ₫<span class="prod-unit"> / 500g</span></div>
+          </div>
+          <button class="btn-buy" onclick="showToast('🛒 Đã thêm Giò Thủ vào giỏ!')">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🌿<span class="prod-badge badge-new">Mới</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Chả Quế Thơm</div>
+        <div class="prod-desc">Thịt nạc xay nhuyễn, ướp quế chi và gia vị bí truyền, nướng than hoa. Màu vàng ruộm, thơm quế, ăn kèm bún hoặc bánh mì rất ngon.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">95.000 ₫<span class="prod-unit"> / 500g</span></div>
+          </div>
+          <button class="btn-buy" onclick="showToast('🛒 Đã thêm Chả Quế vào giỏ!')">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🥢<span class="prod-badge badge-sale">Combo Tiết Kiệm</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Giò Bì (Giò Da)</div>
+        <div class="prod-desc">Thịt nạc thái sợi, da lợn luộc trộn đều, gói lá chuối chắc tay. Kết cấu độc đáo, ăn giòn bì, phù hợp làm đĩa nguội hoặc ăn sáng.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">80.000 ₫<span class="prod-unit"> / 500g</span></div>
+          </div>
+          <button class="btn-buy" onclick="showToast('🛒 Đã thêm Giò Bì vào giỏ!')">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🎁</div>
+      <div class="prod-body">
+        <div class="prod-name">Set Quà Tết / Lễ Tết</div>
+        <div class="prod-desc">Hộp quà gồm 1 giò lụa 1kg + 1 giò thủ 500g + 1 chả quế 500g. Đóng gói đẹp, có thắt nơ, thích hợp biếu tặng dịp lễ Tết, cưới hỏi.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">320.000 ₫<span class="prod-unit"> / set</span></div>
+          </div>
+          <button class="btn-buy" onclick="showToast('🎁 Đã thêm Set Quà vào giỏ!')">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🏠<span class="prod-badge badge-sale">Giảm 10%</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Đặt Theo Kg – Sỉ & Lẻ</div>
+        <div class="prod-desc">Đặt từ 2kg trở lên được giảm 10%. Phù hợp nhà hàng, căng-tin, tiệc cưới, hội nghị. Liên hệ trực tiếp để được báo giá sỉ tốt nhất.</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">Liên hệ<span class="prod-unit"> báo giá</span></div>
+          </div>
+          <button class="btn-buy" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Liên Hệ</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT BÀ XUÂN -->
+<section id="about" class="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <div class="about-avatar">👩‍🍳</div>
+    </div>
+    <div class="about-text">
+      <span class="sec-tag">✦ Câu chuyện</span>
+      <h2 class="about-title">Bà <span>Nguyễn Thị Xuân</span><br>— Người Gìn Giữ Hương Vị</h2>
+      <p>Từ năm 1985, bà Xuân đã bắt đầu làm giò lợn truyền thống tại căn bếp nhỏ ở Hà Nội. Hơn 40 năm qua, bí quyết gia truyền được giữ nguyên vẹn: thịt lợn tươi mổ sáng sớm, giã tay bằng cối đá, gói lá chuối rừng hái tự nhiên, luộc đúng lửa đúng giờ.</p>
+      <p>Không chất bảo quản, không phụ gia công nghiệp — chỉ có thịt, muối, nước mắm ngon và tình yêu nghề của một người phụ nữ dành cả đời cho hương vị truyền thống Việt Nam.</p>
+      <div class="about-highlights">
+        <div class="highlight"><span>40+</span><p>Năm làm nghề</p></div>
+        <div class="highlight"><span>0</span><p>Chất bảo quản</p></div>
+        <div class="highlight"><span>100%</span><p>Làm thủ công</p></div>
+        <div class="highlight"><span>5★</span><p>Đánh giá TB</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <span class="sec-tag">✦ Cam kết</span>
+  <div class="divider"><span>🌿</span></div>
+  <h2 class="sec-title">Tại Sao Chọn Giò Bà Xuân?</h2>
+  <p class="sec-sub">Mỗi chiếc giò đều được làm với sự tận tâm và tiêu chuẩn vệ sinh nghiêm ngặt nhất.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🐷</div>
+      <h3>Thịt Lợn Sạch</h3>
+      <p>100% thịt lợn tươi từ trang trại sạch, mổ buổi sáng, chế biến ngay trong ngày.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌿</div>
+      <h3>Gói Lá Chuối Tươi</h3>
+      <p>Lá chuối rừng tươi, rửa sạch, tạo hương thơm tự nhiên đặc trưng không thể lẫn.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🚫</div>
+      <h3>Không Chất Độc Hại</h3>
+      <p>Không hàn the, không chất bảo quản, không phụ gia tạo màu. An toàn cho cả trẻ em.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🚴</div>
+      <h3>Giao Tận Nhà</h3>
+      <p>Giao hàng trong ngày tại nội thành. Đặt trước 8h sáng, nhận trước 11h trưa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="how">
+  <span class="sec-tag">✦ Hướng dẫn</span>
+  <div class="divider"><span>📋</span></div>
+  <h2 class="sec-title">Đặt Hàng Đơn Giản</h2>
+  <p class="sec-sub">Chỉ 4 bước đơn giản để có ngay giò lụa thơm ngon từ bà Xuân giao tận nhà bạn.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Chọn Sản Phẩm</h3>
+      <p>Xem menu và chọn loại giò, số lượng phù hợp nhu cầu của bạn.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Điền Form / Gọi</h3>
+      <p>Điền form đặt hàng online hoặc gọi trực tiếp cho bà Xuân.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Xác Nhận Đơn</h3>
+      <p>Bà Xuân gọi lại xác nhận đơn hàng và thời gian giao hàng.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Nhận & Thưởng Thức</h3>
+      <p>Giò tươi ngon được giao tận tay, thanh toán khi nhận hàng.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <span class="sec-tag">✦ Khách hàng nói gì</span>
+  <div class="divider"><span>💬</span></div>
+  <h2 class="sec-title">Cảm Nhận Thực Tế</h2>
+  <p class="sec-sub">Hàng nghìn gia đình đã tin dùng giò lợn bà Xuân mỗi ngày.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Giò lụa bà Xuân ngon hơn ngoài chợ nhiều lắm! Thịt dai mịn, thơm lá chuối, không bị nhão hay bở. Mỗi tuần tôi đặt 2 cái về ăn sáng với bánh mì, cả nhà đều mê."</p>
+      <div class="review-author">
+        <div class="r-avatar">LH</div>
+        <div><div class="r-name">Chị Lê Hương</div><div class="r-loc">Đống Đa, Hà Nội</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Mua về biếu mẹ vợ dịp Tết, cụ khen ngon, bảo y như giò ngày xưa bà làm. Đóng gói sạch sẽ đẹp, set quà trông rất sang. Năm nào cũng mua ở đây thôi."</p>
+      <div class="review-author">
+        <div class="r-avatar">MH</div>
+        <div><div class="r-name">Anh Minh Hoàng</div><div class="r-loc">Cầu Giấy, Hà Nội</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Quán bún đậu của tôi dùng chả quế bà Xuân được 3 năm rồi. Khách hay hỏi chả quế mua ở đâu thơm vậy. Đặt sỉ giá tốt, giao đúng giờ, chưa bao giờ thất vọng."</p>
+      <div class="review-author">
+        <div class="r-avatar">TN</div>
+        <div><div class="r-name">Chị Thu Nga</div><div class="r-loc">Chủ quán bún đậu · Hoàn Kiếm</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order" class="order-section">
+  <div class="order-inner">
+    <div class="order-info">
+      <span class="sec-tag">✦ Liên hệ đặt hàng</span>
+      <h2>Đặt Hàng<br>Nhanh Chóng</h2>
+      <p style="color:var(--muted); margin-bottom:8px;">Điền form hoặc liên hệ trực tiếp — bà Xuân luôn sẵn sàng phục vụ bạn!</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Điện thoại / Zalo</h4>
+            <p>0988 624 946</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Địa chỉ</h4>
+            <p>Chợ Dầu, Phường Việt Trì, Tỉnh Phú Thọ</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Giờ làm việc</h4>
+            <p>5:30 – 11:00 sáng, Thứ 2 đến Thứ 7</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🚴</div>
+          <div>
+            <h4>Khu vực giao hàng</h4>
+            <p>Nội thành Hà Nội, đặt trước 8h nhận trước 11h</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form">
+      <h3>🥩 Form Đặt Hàng</h3>
+      <div class="form-group">
+        <label>Họ và tên *</label>
+        <input type="text" placeholder="Nhập tên của bạn..." />
+      </div>
+      <div class="form-group">
+        <label>Số điện thoại *</label>
+        <input type="tel" placeholder="0988 624 946" />
+      </div>
+      <div class="form-group">
+        <label>Địa chỉ giao hàng *</label>
+        <input type="text" placeholder="Số nhà, ngõ, phố, quận..." />
+      </div>
+      <div class="form-group">
+        <label>Loại giò muốn đặt *</label>
+        <select>
+          <option value="">-- Chọn loại giò --</option>
+          <option>Giò Lụa – 85.000đ/500g</option>
+          <option>Giò Thủ – 90.000đ/500g</option>
+          <option>Chả Quế – 95.000đ/500g</option>
+          <option>Giò Bì – 80.000đ/500g</option>
+          <option>Set Quà Tết – 320.000đ/set</option>
+          <option>Đặt Sỉ (từ 2kg) – Liên hệ báo giá</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ghi chú thêm</label>
+        <textarea placeholder="Ví dụ: giao buổi sáng, muốn 1kg giò lụa + 500g chả quế..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleOrder()">📦 Gửi Đơn Hàng</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-icon">🥩</span>
+        <div class="logo-text">
+          <span>Giò Lợn Bà Xuân</span>
+          <span>Đặc sản truyền thống từ 1985</span>
+        </div>
+      </div>
+      <p>Hơn 40 năm gìn giữ hương vị giò lợn truyền thống Hà Nội. Không chất bảo quản, làm thủ công mỗi ngày, giao tận nhà nội thành.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sản Phẩm</h4>
+      <ul>
+        <li><a href="#">Giò Lụa Truyền Thống</a></li>
+        <li><a href="#">Giò Thủ (Giò Xào)</a></li>
+        <li><a href="#">Chả Quế Thơm</a></li>
+        <li><a href="#">Giò Bì</a></li>
+        <li><a href="#">Set Quà Tết / Lễ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <ul>
+        <li><a href="#">📞 0988 624 946</a></li>
+        <li><a href="#">💬 Zalo: 0988 624 946</a></li>
+        <li><a href="#">📘 Facebook: Giò Bà Xuân</a></li>
+        <li><a href="#">📍 Chợ Dầu, P. Việt Trì, Phú Thọ</a></li>
+        <li><a href="#">🕐 5:30 – 11:00, T2–T7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Giò Lợn Bà Xuân. Mọi quyền được bảo lưu.</p>
+    <p class="made-with">Làm với <span>♥</span> cho hương vị Việt Nam</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // scroll effects
+  window.addEventListener('scroll', () => {
+    document.getElementById('topBtn').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // toast notification
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // order form submit
+  function handleOrder() {
+    const inputs = document.querySelectorAll('.order-form input, .order-form select');
+    let ok = true;
+    inputs.forEach(i => { if (!i.value.trim()) ok = false; });
+    if (!ok) {
+      showToast('⚠️ Vui lòng điền đầy đủ thông tin!');
+      return;
+    }
+    showToast('✅ Đặt hàng thành công! Bà Xuân sẽ gọi xác nhận sớm nhé!');
+    document.querySelectorAll('.order-form input, .order-form textarea').forEach(i => i.value = '');
+    document.querySelector('.order-form select').selectedIndex = 0;
+  }
+</script>
+</body>
+</html>
